@@ -90,10 +90,30 @@
   .ad-close{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
     background:rgba(255,255,255,.08);color:var(--ink);font-weight:900;line-height:1;z-index:2}
 
-  /* ---------- layout ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:14px;align-items:start}
+  /* ---------- layout: aviator screen center, bet panel left + right, sab ek saath ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
   .layout>*{min-width:0}
-  @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .layout main{display:grid;grid-template-columns:292px minmax(0,1fr) 292px;gap:14px;align-items:stretch}
+  .layout main>section.card[aria-label="Game"]{grid-column:2;grid-row:1;min-width:0}
+  .layout main .panels{display:contents}
+  .layout main #panel0{grid-column:1;grid-row:1}
+  .layout main #panel1{grid-column:3;grid-row:1}
+  .layout main .guest{grid-column:1/-1;grid-row:2}
+  @media (max-width:1100px){
+    .layout main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .layout main>section.card[aria-label="Game"]{grid-column:1/-1;grid-row:1}
+    .layout main #panel0{grid-column:1;grid-row:2}
+    .layout main #panel1{grid-column:2;grid-row:2}
+    .layout main .guest{grid-row:3}
+  }
+  @media (max-width:640px){
+    .layout main{gap:8px}
+    .layout main .panel{padding:10px}
+    .layout main .panel h3{font-size:13px}
+    .layout main .stepper button{width:32px}
+    .layout main .quick button{font-size:12px;padding:5px 2px}
+    .layout main .betbtn{font-size:15px;min-height:52px}
+  }
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px) saturate(1.25)}
 
   /* ---------- crash history chips ---------- */
@@ -412,20 +432,7 @@
 
   <footer>
     <div class="card">
-      <h3>Blogger par publish karne ke liye</h3>
-      <p>
-        Ye poori game <b>ek hi HTML file</b> hai — koi external file, image ya script nahi chahiye.
-        Neeche wala button dabaa kar file download karein, phir Blogger ke page/post mein HTML view mein
-        paste kar dein ya file ko host karke link laga dein. Ad lagane ke liye file mein
-        <b>AD SLOT 1</b> (top banner 728×90), <b>AD SLOT 2</b> (sidebar 300×250),
-        <b>AD SLOT 3</b> (in-content/native) aur <b>AD SLOT 4</b> (mobile sticky 320×50) wale
-        comments dhoondein aur wahan apne Monetag/Adsterra publisher account ka code paste karein —
-        earning seedha aapke apne ad account mein jayegi. Kitni earning hogi, ye traffic, mulk aur ad
-        network ki policy par hai — is ki koi guarantee nahi hoti.
-      </p>
-      <div class="row">
-        <button class="hbtn primary" id="downloadBtn" type="button">⬇ Blogger HTML Download</button>
-      </div>
+      <h3>Crash Practice Arena</h3>
       <p style="margin-top:12px">
         <b>Disclaimer:</b> Crash Practice Arena sirf demo-points practice game hai. Is mein deposit, withdrawal,
         payment ya referral system nahi hai aur koi asal paisa jeeta ya haara nahi jata. Crash har round mein
@@ -855,18 +862,6 @@
     if(!v) return;
     $("chatInput").value="";
     addChat(store.nickname || "Guest", v, true);
-  });
-  $("downloadBtn").addEventListener("click", function(){
-    try{
-      var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-      var blob = new Blob([html], { type:"text/html" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "crash-practice-arena.html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-      toast("HTML file download ho gayi — Blogger mein paste/host karein");
-    }catch(e){ toast("Download nahi ho saka — page ka source copy karke Blogger mein paste karein"); }
   });
 
   /* ---------------- 3D-style stage: parallax sky, perspective runway, glowing trail ---------------- */
