@@ -270,6 +270,49 @@
     .popup,.toast,.panel,.betbtn{transition:none}
     .mult .big.counting,.betbtn.cashout,.stage.crashed-anim,.chip,.tabpane.active{animation:none}
   }
+
+  /* ---------- mobile: screenshot jaisa layout, screen ooper, dono panels neeche full-width ---------- */
+  @media (max-width:760px){
+    .wrap{padding:8px 8px 90px;display:flex;flex-direction:column}
+    .wrap>header{order:1}
+    .wrap>.layout{order:2}
+    .wrap>.notice{order:3;margin-top:12px}
+    .wrap>.ad-banner{order:4}
+    .wrap>footer{order:5}
+    header.top{gap:8px;margin-bottom:8px}
+    .brand h1{font-size:22px}
+    .brand p{display:none}
+    .badges{margin-top:5px}
+    .badge{font-size:9.5px;padding:3px 8px}
+    .wallet{gap:6px}
+    .balance{min-width:0;padding:6px 12px}
+    .balance strong{font-size:19px}
+    .hbtn{min-height:38px;padding:6px 10px;font-size:13px}
+    .notice{font-size:12px;padding:9px 11px}
+    .layout main{grid-template-columns:minmax(0,1fr);gap:10px}
+    .layout main>section.card[aria-label="Game"]{grid-column:1;grid-row:1}
+    .layout main #panel0{grid-column:1;grid-row:2}
+    .layout main #panel1{grid-column:1;grid-row:3}
+    .layout main .guest{grid-column:1;grid-row:4;margin-top:0}
+    .stage{aspect-ratio:1/0.92;min-height:330px;margin:0 8px;border-radius:18px}
+    .mult .big{font-size:64px}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding:9px 10px}
+    .chips .lbl{display:none}
+    .chip{white-space:nowrap}
+    .panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:8px 10px;padding:12px;align-items:stretch}
+    .panel h3{grid-column:1/-1;margin:0;background:rgba(255,255,255,.06);border:1px solid var(--line);
+      border-radius:999px;padding:7px 14px;font-size:13.5px}
+    .panel .fieldlbl{display:none}
+    .panel>.row:nth-child(3){grid-column:1}
+    .panel>.row.quick{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+    .panel>.row:nth-child(6){grid-column:1/-1}
+    .panel .betbtn{grid-column:2;grid-row:2/4;margin:0;min-height:118px;font-size:21px;border-radius:18px}
+    .panel .hint{grid-column:1/-1;margin:0;min-height:0}
+    .stepper{border-radius:999px}
+    .stepper button{width:40px;min-height:48px}
+    .quick button{min-height:42px;border-radius:999px;font-size:14px}
+    .auto-toggle{border-radius:999px}
+  }
 </style>
 </head>
 <body class="ad-open">
